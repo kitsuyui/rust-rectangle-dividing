@@ -66,7 +66,18 @@ dividing's arguments are
   This reverses both the group weight order and the produced rectangles order for
   each alternate group.
 
-If the weights sum to zero, the weights are treated as equal weights.
+`dividing` rejects invalid input by throwing an error string:
+
+- `aspectRatio` must be a positive finite number.
+- `rect.w` and `rect.h` must both be positive.
+- `weights` may contain at most 65536 entries.
+
+Weights are normalized before dividing:
+
+- If the weights sum to zero (for example `[-1, 1]`), they are treated as equal weights.
+- Otherwise, negative weights are clamped to zero before normalization, so
+  `[-0.5, 1.5]` behaves like `[0, 1]`. If every weight is zero or negative, they
+  are treated as equal weights.
 
 ## Development
 
